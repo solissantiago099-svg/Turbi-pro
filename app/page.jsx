@@ -1783,10 +1783,10 @@ function TaskSchedule({ task, onSchedule }) {
   );
 }
 function DailySchedule({ date, tasks, db, users = [], scheduleBlocks = [], showSummary = true, canCreate, canChangeStatus, currentUser, onFreeSlot, onStatus, onEdit, onDelete, onSave, onMove }) {
-  const hours = Array.from({ length: 13 }, (_, index) => index + 7);
+  const hours = Array.from({ length: 14 }, (_, index) => index + 6);
   const outside = tasks.filter((task) => {
     const hour = Number(String(task.start || "00:00").split(":")[0]);
-    return hour < 7 || hour > 19;
+    return hour < 6 || hour > 19;
   });
 
   return (
